@@ -31,5 +31,6 @@ zsh-syntax-highlighting
 switchaudio-osx
 tailscale
 rustup
+cargo-nextest
 piacsek/tap/tmux-agents
 piacsek/tap/harbour
