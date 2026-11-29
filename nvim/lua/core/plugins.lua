@@ -591,6 +591,9 @@ vim.g["test#transformation"] = "cargo_test_dir"
 
 vim.api.nvim_create_autocmd("BufEnter", {
 	callback = function(args)
+		if vim.bo[args.buf].buftype ~= "" then
+			return
+		end
 		local manifest = vim.bo[args.buf].filetype == "rust"
 			and vim.fs.find("Cargo.toml", { path = vim.fs.dirname(args.file), upward = true })[1]
 		if manifest then

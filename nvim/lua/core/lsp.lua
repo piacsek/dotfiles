@@ -43,6 +43,11 @@ vim.lsp.config["rust_analyzer"] = {
 	on_attach = function(client)
 		client.server_capabilities.completionProvider = nil
 	end,
+	settings = {
+		["rust-analyzer"] = {
+			check = { command = "clippy" },
+		},
+	},
 }
 
 vim.lsp.config["ts_ls"] = {
