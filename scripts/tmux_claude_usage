@@ -36,8 +36,8 @@ bar() {
 read_limits() {
 	jq -r '
 		[["Current session","5h",.five_hour],["Current week","7d",.seven_day]]
-		| .[] | select(.[2] != null)
-		| [.[0], .[1], (.[2].used_percentage | floor), (.[2].resets_at // "")] | @tsv
+		| .[]
+		| [.[0], .[1], ((.[2].used_percentage // 0) | floor), (.[2].resets_at // "")] | @tsv
 	' "$cache"
 }
 
