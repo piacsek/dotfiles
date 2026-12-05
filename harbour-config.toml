@@ -1,6 +1,7 @@
 sidebar_width = 43
 nerd_font = true
 claude_icon = "clawd"
+codex_icon = "openai"
 accent = "lightcyan"
 tidy_after = "12h"
 prefix = "C-;"
