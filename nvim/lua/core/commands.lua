@@ -13,6 +13,18 @@ vim.api.nvim_create_user_command("LspRestart", "lsp restart <args>", {
 	nargs = "*",
 	desc = "Alias to `:lsp restart`",
 })
+local lsp_off_names = {}
+vim.api.nvim_create_user_command("LspOff", function()
+	for _, client in ipairs(vim.lsp.get_clients()) do
+		lsp_off_names[client.name] = true
+		vim.lsp.enable(client.name, false)
+		client:stop()
+	end
+end, { desc = "Stop every LSP client and keep them off for new buffers" })
+vim.api.nvim_create_user_command("LspOn", function()
+	vim.lsp.enable(vim.tbl_keys(lsp_off_names))
+	lsp_off_names = {}
+end, { desc = "Turn back on the LSPs that LspOff stopped" })
 vim.api.nvim_create_user_command("LspInfo", "vertical checkhealth vim.lsp", { desc = "Show LSP health check" })
 vim.api.nvim_create_user_command("LspLog", function()
 	vim.cmd.edit(vim.lsp.log.get_filename())
