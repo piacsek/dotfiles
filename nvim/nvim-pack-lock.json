@@ -37,7 +37,7 @@
       "src": "https://github.com/ibhagwan/fzf-lua"
     },
     "ghostty-mirror.nvim": {
-      "rev": "4ac6fb2d6d64d288fe149d31c79d0a8481635d81",
+      "rev": "c2f7bd06c79605acf49ae305f88ace1e5dbf6c85",
       "src": "https://github.com/piacsek/ghostty-mirror.nvim"
     },
     "gitsigns.nvim": {

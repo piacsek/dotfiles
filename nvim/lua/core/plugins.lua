@@ -130,6 +130,8 @@ require("ghostty-mirror").setup({
 	sync_on_startup = true,
 	sync_on_focus = true,
 
+	k9s = { enabled = true },
+
 	tmux = {
 		enabled = true,
 		-- Copy-mode selection mirrors nvim's Visual highlight (its default), so a
@@ -159,8 +161,6 @@ require("ghostty-mirror").setup({
 		},
 	},
 })
--- Mirror the colorscheme into k9s too (ghostty-mirror only covers Ghostty/tmux).
-require("core.k9s_mirror").setup()
 require("url-open").setup({
 	highlight_url = {
 		cursor_move = {
