@@ -37,16 +37,18 @@ local function fg_of(groups, fallback)
 	return fallback
 end
 
----bg of the first highlight group that has one, else `fallback`.
----@param groups string[]
----@param fallback string
----@return string
-local function bg_of(groups, fallback)
-	for _, g in ipairs(groups) do
-		local c = hex(hl(g).bg)
-		if c then return c end
+---The accent ghostty-mirror's tmux overrides set for the current theme, so k9s
+---matches the statusline pill instead of the raw Type highlight.
+---@return string|nil
+local function tmux_accent()
+	local ok, mirror = pcall(require, "ghostty-mirror")
+	if not ok then
+		return nil
 	end
-	return fallback
+	local overrides = mirror.config.tmux and mirror.config.tmux.overrides or {}
+	local name = vim.g.colors_name
+	local entry = (vim.o.background == "light" and overrides[name .. "-light"]) or overrides[name] or {}
+	return entry.accent
 end
 
 ---Build the k9s skin YAML from the live colorscheme. Returns nil when no real
@@ -63,15 +65,14 @@ function M.generate()
 	-- Accent mirrors ghostty-mirror's tmux accent (Type.fg) so k9s harmonizes
 	-- with the same hue the statusline uses. The rest map syntax/diagnostic
 	-- groups onto k9s's semantic slots.
-	local accent = fg_of({ "Type", "Function" }, fg)
-	local key = fg_of({ "Function", "Keyword", "Statement" }, accent)
+	local accent = tmux_accent() or fg_of({ "Type", "Function" }, fg)
+	local key = fg_of({ "Keyword", "Statement", "Function" }, accent)
 	local dim = fg_of({ "Comment", "NonText" }, fg)
 	local border = fg_of({ "WinSeparator", "VertSplit", "Comment" }, dim)
-	local sel_bg = bg_of({ "Visual" }, accent)
-	local err = fg_of({ "DiagnosticError", "ErrorMsg" }, "#ff5f5f")
-	local warn = fg_of({ "DiagnosticWarn", "WarningMsg" }, "#ffaf00")
-	local add = fg_of({ "DiagnosticOk", "diffAdded", "Added", "String" }, "#5fff5f")
-	local modify = fg_of({ "DiagnosticInfo", "diffChanged", "Changed" }, accent)
+	local err = fg_of({ "Error", "DiagnosticError" }, "#ff5f5f")
+	local warn = fg_of({ "Type", "DiagnosticWarn" }, "#ffaf00")
+	local add = fg_of({ "String", "Added", "DiagnosticOk" }, "#5fff5f")
+	local modify = key
 	local value = fg_of({ "String", "Constant", "Number" }, fg)
 
 	-- Hand-rolled YAML: a flat, fixed-shape document, so concatenation is clearer
@@ -172,7 +173,7 @@ k9s:
 		accent, -- menu.numKeyColor
 		accent, -- crumbs.bgColor
 		key, -- crumbs.activeColor
-		add, -- status.newColor
+		fg, -- status.newColor
 		modify, -- status.modifyColor
 		add, -- status.addColor
 		err, -- status.errorColor
@@ -187,7 +188,7 @@ k9s:
 		err, -- charts.defaultDialColors[1]
 		accent, -- charts.defaultChartColors[0]
 		err, -- charts.defaultChartColors[1]
-		sel_bg, -- table.cursorBgColor
+		accent, -- table.cursorBgColor
 		accent, -- table.header.sorterColor
 		accent, -- xray.cursorColor
 		key, -- xray.graphicColor

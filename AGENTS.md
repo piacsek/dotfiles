@@ -47,7 +47,7 @@ Notes and gotchas for working in this dotfiles repo. Each item is a hard-won fac
 ## macOS paths
 
 - **lazygit config** lives at `~/.config/lazygit/config.yml`, because `.zshrc` exports `XDG_CONFIG_HOME`. Without that variable lazygit uses `~/Library/Application Support/lazygit/`. Confirm with `lazygit -cd`. A pre-existing empty file there silently overrides the dotfiles one. Dotfiles symlink it to `~/dotfiles/lazygit-config.yml`.
-- **k9s config** lives at `~/.config/k9s/` for the same reason (`XDG_CONFIG_HOME`), not `~/Library/Application Support/k9s/` (that dir now only holds logs and cluster configs). Confirm with `k9s info`. `nvim/lua/core/k9s_mirror.lua` writes its skin there, and `config.yaml` needs `ui.skin: ghostty-mirror` plus `ui.reactive: true`.
+- **k9s config** lives at `~/.config/k9s/` for the same reason (`XDG_CONFIG_HOME`), not `~/Library/Application Support/k9s/` (that dir now only holds logs and cluster configs). Confirm with `k9s info`. `nvim/lua/core/k9s_mirror.lua` writes its skin there, and `config.yaml` (symlinked to `~/dotfiles/k9s-config.yaml`) needs `ui.skin: ghostty-mirror` plus `ui.reactive: true`.
 
 ## ws-common (referenced from this repo's `.nvim.lua`)
 
