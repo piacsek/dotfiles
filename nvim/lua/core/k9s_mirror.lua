@@ -8,9 +8,8 @@
 
 local M = {}
 
--- macOS k9s lives under Application Support, NOT ~/.config/k9s (confirm with
--- `k9s info`). The skin filename (sans .yaml) must match `ui.skin` in config.yaml.
-local skin_dir = vim.fn.expand("~/Library/Application Support/k9s/skins")
+-- The skin filename (sans .yaml) must match `ui.skin` in config.yaml.
+local skin_dir = vim.fn.expand("~/.config/k9s/skins")
 local skin_name = "ghostty-mirror"
 
 ---Convert a 24-bit color int (from nvim_get_hl) to "#rrggbb"; nil if out of range.
