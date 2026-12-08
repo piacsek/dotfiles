@@ -150,7 +150,7 @@ require("ghostty-mirror").setup({
 			-- dark pill text. A deep jade green (luminance ~0.11) flips it to
 			-- white text on the active window / status-right, matching sapphire.
 			["scintilla-jade"] = { accent = "#0f6b3f", bar_blend = 0.4 },
-			["scintilla-diamond-light"] = { accent = "#1840d8", bar = "#fbfcff" },
+			["scintilla-diamond-light"] = { accent = "#1840d8", bar = "#fbfcff", status_right_fg = "#1840d8" },
 			["high-contrast"] = { accent = "#8547ff", bar_blend = 0.3 },
 			["scintilla-sapphire"] = { accent = "#2e4eb2", bar_blend = 0.4 },
 			["scintilla-onyx"] = { accent = "#3d6a99", bar = "#222222" },
