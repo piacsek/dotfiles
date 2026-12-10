@@ -147,7 +147,6 @@ require("ghostty-mirror").setup({
 			-- theme name to "stargum-light-light" — that's the key it looks up.
 			["stargum-light"] = { accent = "#d61f8f", bar = "#f7d4e8" },
 			["stargum-light-light"] = { accent = "#d61f8f", bar = "#f7d4e8" },
-			["scintilla-ruby"] = { accent = "#ff3b2e", bar = "#bd1424" },
 			-- Default jade accent is Type's light #a0e6c0, so readable_on picks
 			-- dark pill text. A deep jade green (luminance ~0.11) flips it to
 			-- white text on the active window / status-right, matching sapphire.
