@@ -183,7 +183,7 @@
       "src": "https://github.com/piacsek/redpill.nvim"
     },
     "scintilla.nvim": {
-      "rev": "79d6ccee4bc60622bbf92b777f39bcfda67b673f",
+      "rev": "2cb4cc79a497c1340cf117711a4624c3eba36830",
       "src": "https://github.com/piacsek/scintilla.nvim"
     },
     "scratch.nvim": {
