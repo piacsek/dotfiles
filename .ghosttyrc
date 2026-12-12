@@ -7,4 +7,6 @@ window-padding-color = extend
 macos-option-as-alt = true
 macos-titlebar-style = hidden
 keybind = ctrl+space=unbind
+keybind = ctrl+shift+l=esc:L
+keybind = ctrl+shift+h=esc:H
 font-codepoint-map = U+100000-U+100001=Clawd Glyph
