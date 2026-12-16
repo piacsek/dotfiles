@@ -745,6 +745,10 @@ local fzf_config = {
 		fzf = {
 			true,
 			["ctrl-q"] = "select-all+accept",
+			["ctrl-n"] = "down",
+			["ctrl-p"] = "up",
+			["alt-N"] = "next-history",
+			["alt-P"] = "prev-history",
 		},
 	},
 	git = {
@@ -772,5 +776,6 @@ if vim.fn.filereadable(local_config_path) == 1 then
 	end
 end
 
+vim.g.fzf_history_dir = vim.fn.stdpath("data") .. "/fzf-lua-history"
 fzf.setup(fzf_config)
 fzf.register_ui_select()
