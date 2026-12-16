@@ -3,7 +3,15 @@ input=$(cat)
 rl=$(echo "$input" | jq -c '.rate_limits // empty')
 if [ -n "$rl" ]; then
   mkdir -p "$HOME/.cache"
-  printf '%s\n' "$rl" > "$HOME/.cache/claude-usage.json.tmp$$" && mv "$HOME/.cache/claude-usage.json.tmp$$" "$HOME/.cache/claude-usage.json"
+  merged=$(jq -c --argjson n "$rl" '
+    def pick(o; n): if o == null then n elif n == null then o
+      elif (n.resets_at // 0) > (o.resets_at // 0) then n
+      elif (n.resets_at // 0) < (o.resets_at // 0) then o
+      elif (n.used_percentage // 0) >= (o.used_percentage // 0) then n else o end;
+    {five_hour: pick(.five_hour; $n.five_hour), seven_day: pick(.seven_day; $n.seven_day)}
+  ' "$HOME/.cache/claude-usage.json" 2>/dev/null)
+  [ -n "$merged" ] && rl=$merged
+  printf '%s\n' "$rl" >"$HOME/.cache/claude-usage.json.tmp$$" && mv "$HOME/.cache/claude-usage.json.tmp$$" "$HOME/.cache/claude-usage.json"
 fi
 
 cwd=$(echo "$input" | jq -r '.workspace.current_dir // .cwd // ""')
