@@ -22,6 +22,7 @@ vim.pack.add({
 	gh("folke/lazydev.nvim"),
 	gh("lewis6991/gitsigns.nvim"),
 	gh("stevearc/conform.nvim"),
+	gh("mfussenegger/nvim-lint"),
 	gh("nvim-treesitter/nvim-treesitter"),
 	gh("stevearc/oil.nvim"),
 	{ src = gh("ThePrimeagen/harpoon"), version = "harpoon2" },
@@ -342,6 +343,17 @@ require("conform").setup({
 		css = { "prettierd", "prettier", stop_after_first = true },
 		html = { "prettierd", "prettier", stop_after_first = true },
 	},
+})
+
+local lint = require("lint")
+lint.linters_by_ft = { elixir = { "credo" } }
+lint.linters.credo.args = vim.tbl_filter(function(arg)
+	return arg ~= "--strict"
+end, lint.linters.credo.args)
+vim.api.nvim_create_autocmd("BufWritePost", {
+	callback = function(args)
+		lint.try_lint(nil, { cwd = vim.fs.root(args.buf, "mix.exs") })
+	end,
 })
 
 require("plugins.aerial")
