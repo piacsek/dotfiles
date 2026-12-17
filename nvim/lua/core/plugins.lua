@@ -346,7 +346,11 @@ require("conform").setup({
 })
 
 local lint = require("lint")
-lint.linters_by_ft = { elixir = { "credo" } }
+lint.linters_by_ft = { elixir = { "credo" }, heex = { "credo_heex" } }
+lint.linters.credo_heex = vim.tbl_extend("force", lint.linters.credo, {
+	stdin = false,
+	args = { "credo", "--format=oneline" },
+})
 lint.linters.credo.args = vim.tbl_filter(function(arg)
 	return arg ~= "--strict"
 end, lint.linters.credo.args)
