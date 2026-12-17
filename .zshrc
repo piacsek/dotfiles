@@ -137,3 +137,5 @@ source_first \
 	/home/linuxbrew/.linuxbrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
 	/usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
 	/usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
