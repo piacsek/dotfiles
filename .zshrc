@@ -23,11 +23,22 @@ autoload -Uz vcs_info
 precmd() { vcs_info }
 zstyle ':vcs_info:git:*' formats $'\uE0A0 %b'
 
+zmodload zsh/datetime
+_cmd_timer_start() { _cmd_started_at=$EPOCHREALTIME }
+_cmd_timer_stop() {
+  [[ -n $_cmd_started_at ]] || return
+  _last_cmd_ms=${$(( (EPOCHREALTIME - _cmd_started_at) * 1000 ))%%.*}
+  unset _cmd_started_at
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook preexec _cmd_timer_start
+add-zsh-hook precmd _cmd_timer_stop
+
 # Load colors
 autoload -U colors && colors
 
 # Configure the two-line prompt
-PROMPT='%F{blue}%~%f - %F{magenta}${vcs_info_msg_0_}%f
+PROMPT='%F{blue}%~%f - %F{magenta}${vcs_info_msg_0_}%f${_last_cmd_ms:+ %F{8\}${_last_cmd_ms}ms%f}
 %F{yellow}%*%f ➜ '
 
 plugins=(git)
