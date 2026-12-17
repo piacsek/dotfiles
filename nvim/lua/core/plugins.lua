@@ -350,7 +350,7 @@ lint.linters_by_ft = { elixir = { "credo" } }
 lint.linters.credo.args = vim.tbl_filter(function(arg)
 	return arg ~= "--strict"
 end, lint.linters.credo.args)
-vim.api.nvim_create_autocmd("BufWritePost", {
+vim.api.nvim_create_autocmd({ "FileType", "BufWritePost" }, {
 	callback = function(args)
 		lint.try_lint(nil, { cwd = vim.fs.root(args.buf, "mix.exs") })
 	end,
