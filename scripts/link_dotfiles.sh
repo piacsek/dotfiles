@@ -58,6 +58,8 @@ link_dotfile "$dotfiles_dir/.claude/statusline-command.sh" "$HOME/.claude/status
 [[ -e "$HOME/.claude/settings.json" ]] || cp "$dotfiles_dir/claude-settings.json" "$HOME/.claude/settings.json"
 link_dotfile "$dotfiles_dir/claude-keybindings.json" "$HOME/.claude/keybindings.json"
 link_dotfile "$dotfiles_dir/claude-global.md" "$HOME/.claude/CLAUDE.md"
+mkdir -p "$HOME/.codex"
+[[ -e "$HOME/.codex/config.toml" ]] || cp "$dotfiles_dir/codex-config.toml" "$HOME/.codex/config.toml"
 link_dotfile "$dotfiles_dir/.ideavimrc" "$HOME/.ideavimrc"
 link_dotfile "$dotfiles_dir/.tmux.conf" "$HOME/.tmux.conf"
 link_dotfile "$dotfiles_dir/.zshrc" "$HOME/.zshrc"

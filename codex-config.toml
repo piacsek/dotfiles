@@ -1,0 +1,36 @@
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
+approval_policy = "on-request"
+approvals_reviewer = "auto_review"
+sandbox_mode = "workspace-write"
+
+[tui]
+agents_overview_grouping = "status"
+pet = "fireball"
+
+[[hooks.PermissionRequest]]
+
+[[hooks.PermissionRequest.hooks]]
+type = "command"
+command = "harbour codex-hook >/dev/null 2>&1 || cat >/dev/null"
+
+[[hooks.PostToolUse]]
+
+[[hooks.PostToolUse.hooks]]
+type = "command"
+command = "harbour codex-hook >/dev/null 2>&1 || cat >/dev/null"
+
+[[hooks.Stop]]
+
+[[hooks.Stop.hooks]]
+type = "command"
+command = "harbour codex-hook >/dev/null 2>&1 || cat >/dev/null"
+
+[[hooks.Interrupt]]
+
+[[hooks.Interrupt.hooks]]
+type = "command"
+command = "harbour codex-hook >/dev/null 2>&1 || cat >/dev/null"
+
+[mcp_servers.linear]
+url = "https://mcp.linear.app/mcp"
