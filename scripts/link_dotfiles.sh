@@ -62,7 +62,10 @@ mkdir -p "$HOME/.codex"
 [[ -e "$HOME/.codex/config.toml" ]] || cp "$dotfiles_dir/codex-config.toml" "$HOME/.codex/config.toml"
 link_dotfile "$dotfiles_dir/.ideavimrc" "$HOME/.ideavimrc"
 link_dotfile "$dotfiles_dir/.tmux.conf" "$HOME/.tmux.conf"
-link_dotfile "$dotfiles_dir/.zshrc" "$HOME/.zshrc"
+if [[ ! -e "$HOME/.zshrc" || -L "$HOME/.zshrc" ]]; then
+  rm -f "$HOME/.zshrc"
+  printf 'source ~/dotfiles/.zshrc\n' >"$HOME/.zshrc"
+fi
 link_dotfile "$dotfiles_dir/.ghosttyrc" "$HOME/.config/ghostty/config"
 link_dotfile "$dotfiles_dir/harbour-config.toml" "$HOME/.config/harbour/config.toml"
 link_dotfile "$dotfiles_dir/.tool-versions" "$HOME/.tool-versions"
