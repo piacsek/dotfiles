@@ -303,6 +303,15 @@ pasty() {
 }
 try "Pasty (App Store)" pasty
 
+xcode() {
+	[[ -d /Applications/Xcode.app ]] || sudo mas get 497799835
+	sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+	sudo xcodebuild -license accept
+	sudo xcodebuild -runFirstLaunch
+	xcodebuild -downloadPlatform iOS
+}
+try "Xcode (App Store)" xcode
+
 docker_settings() {
 	local store="$HOME/Library/Group Containers/group.com.docker/settings-store.json" i
 	if [[ ! -f "$store" ]]; then
